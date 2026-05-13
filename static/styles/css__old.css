@@ -1,0 +1,148 @@
+@font-face {
+	font-family: 'Gotham Pro'; 
+	src: url(fonts/gothampro.ttf); 
+}
+@font-face {
+	font-family: 'Gotham Pro Bold'; 
+	src: url(fonts/gothampro_bold.ttf); 
+}
+*{
+	margin: 0px;
+	padding: 0px;
+}
+::-webkit-scrollbar { width: 0;}
+body {
+	background: rgb(22, 22, 22) fixed;
+}
+.content__block {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	padding: 0px;
+}
+.fon__content {
+	display: block;
+}
+.content__menu {
+	position: static;
+	width: 463px;
+	height: 900px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+	flex: none;
+	order: 1;
+	align-self: stretch;
+	flex-grow: 1;
+	margin: 0px 0px;
+}
+.logo {
+	position: static;
+	width: 261px;
+	height: 71px;
+	/* Inside Auto Layout */
+	flex: none;
+	order: 0;
+	flex-grow: 0;
+	margin: 120px 0px 0px 0px;
+}
+.list__menu {
+	margin: 30px;
+	position: static;
+	width: 325px;
+	height: 376px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	padding: 10px 0px 10px 0px;
+}
+.item__list {
+	position: static;
+	width: 310px;
+	height: 40px;
+	display: flex;
+	flex-direction: row;
+	justify-content: left;
+	flex: none;
+	order: 0;
+	flex-grow: 0;
+	margin: 0px 10px;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 10px 10px 0px;
+	color: rgb(184, 184, 184);
+
+	font-family: Gotham Pro Bold;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 20px;
+	letter-spacing: 0px;
+	text-align: left;
+}
+.button__content button {
+	border-radius: 8px;
+	background: rgb(96, 0, 0);
+	border: none;
+	color: rgb(255, 255, 255);
+	font-family: Gotham Pro Bold;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 20px;
+	letter-spacing: 0px;
+	width: 299px;
+	height: 45px;
+	transition: all 0.3s ease-in-out;
+}
+.button__content button:hover {
+	background: rgb(221, 0, 0);
+	cursor: pointer;
+}
+.footer__content {
+	position: static;
+	width: 410px;
+	height: 194px;
+	/* Auto layout */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10;
+	padding: 10px 10px 15px 10px;
+}
+.footer__span1 {
+	position: static;
+	width: 161px;
+	height: 20px;
+	/* Auto layout */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: flex-end;
+	color: rgb(44, 44, 44);
+	font-family: Gotham Pro;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	letter-spacing: 0px;
+	text-align: left;
+}
+.footer__span2 {
+	position: static;
+	width: 310px;
+	height: 20px;
+	/* Auto layout */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: flex-end;
+	color: rgb(44, 44, 44);
+	font-family: Gotham Pro;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	letter-spacing: 0px;
+	text-align: left;
+}

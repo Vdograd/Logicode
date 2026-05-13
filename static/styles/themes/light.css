@@ -1,0 +1,50 @@
+
+/* Обновленный файл static/styles/themes/light.css */
+:root {
+  --bg-dark: #f5f5f5;
+  --bg-sidebar: #ffffff;
+  --bg-header: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f0f0;
+  --text-primary: #333333;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+  --accent-color: #ff5722;
+  --accent-color-rgb: 255, 87, 34;
+  --divider-color: #e0e0e0;
+  --transition-speed: 0.3s;
+  --border-radius: 8px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --box-shadow: rgba(255, 87, 34, 0.5);
+  
+  /* Добавляем новую переменную для текста на кнопках */
+  --button-text-color: #ffffff; /* Белый цвет для текста на кнопках с оранжевым фоном */
+}
+
+/* Специальные стили для кнопки "Редактировать профиль" в светлой теме */
+.edit-profile-btn {
+  /* Изначально: прозрачный фон с акцентным текстом */
+  background-color: transparent;
+  color: var(--accent-color) !important;
+  border: 2px solid var(--accent-color);
+  font-weight: bold;
+  transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+}
+
+.edit-profile-btn:hover {
+  /* При наведении: акцентный фон с белым текстом (оранжевый достаточно темный) */
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(255, 87, 34, 0.3);
+}
+
+/* Улучшаем контрастность для выпадающего меню */
+.user-dropdown__menu li a:hover {
+  background-color: var(--bg-dark);
+}
+
+/* Улучшаем видимость активного элемента */
+.user-dropdown__menu li a.active {
+  background-color: var(--bg-dark);
+}

@@ -1,0 +1,505 @@
+/* Стили для редактора кода */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+}
+
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+/* Верхняя панель */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: var(--bg-sidebar);
+  border-bottom: 1px solid var(--divider-color);
+  z-index: 10;
+}
+
+.editor-header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.back-button {
+  background-color: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: "Gotham Pro Bold", Arial, sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.back-button:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.editor-title {
+  font-family: "Gotham Pro Bold", Arial, sans-serif;
+  color: var(--text-primary);
+  font-size: 20px;
+  margin: 0;
+}
+
+.editor-language {
+  font-family: "Gotham Pro", Arial, sans-serif;
+  color: var(--accent-color);
+  font-size: 14px;
+  padding: 4px 8px;
+  background-color: rgba(var(--accent-color-rgb), 0.1);
+  border-radius: 4px;
+}
+
+.editor-header-right {
+  display: flex;
+  gap: 10px;
+}
+
+.run-code-button,
+.save-button {
+  background-color: var(--accent-color);
+  color: var(--bg-dark);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 8px 15px;
+  font-family: "Gotham Pro Bold", Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.run-code-button:hover,
+.save-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(var(--accent-color-rgb), 0.3);
+}
+
+/* Добавляем стили для кнопки остановки */
+.stop-button {
+  background-color: #ff5555 !important;
+  color: var(--bg-dark);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 8px 15px;
+  font-family: "Gotham Pro Bold", Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.stop-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(255, 85, 85, 0.3);
+}
+
+/* Основной контент */
+.editor-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Редактор кода */
+.code-editor {
+  flex: 1;
+  overflow: hidden;
+}
+
+.CodeMirror {
+  height: 100% !important;
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Боковая панель */
+.editor-sidebar {
+  width: auto;
+  background-color: var(--bg-sidebar);
+  border-left: 1px solid var(--divider-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  gap: 15px;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.sidebar-tool {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  color: var(--accent-color);
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform var(--transition-speed), background-color var(--transition-speed);
+}
+
+.sidebar-tool:hover {
+  transform: scale(1.1);
+  background-color: var(--bg-card-hover);
+}
+
+/* Контейнер для консолей */
+.console-container {
+  display: flex;
+  width: 100%;
+  height: 200px;
+  border-top: 1px solid var(--divider-color);
+  position: relative;
+}
+
+/* Вкладки для мобильных устройств */
+.console-tabs {
+  display: none;
+  width: 100%;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.console-tab {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-family: "Gotham Pro", Arial, sans-serif;
+  font-size: 14px;
+  display: inline-block;
+  border-bottom: 2px solid transparent;
+}
+
+.console-tab.active {
+  color: var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+/* Консоли вывода */
+.output-console {
+  flex: 1;
+  background-color: var(--bg-dark);
+  border-left: 1px solid var(--divider-color);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-speed);
+  position: relative;
+}
+
+.output-console:first-child {
+  border-left: none;
+}
+
+.console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 15px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.console-header span {
+  font-family: "Gotham Pro Bold", Arial, sans-serif;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.console-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.console-control-button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-speed), transform var(--transition-speed);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.console-control-button:hover {
+  color: var(--accent-color);
+  transform: scale(1.1);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Оптимизируем стили для быстрого рендеринга большого количества строк */
+.console-output {
+  flex: 1;
+  padding: 10px 15px;
+  overflow-y: auto;
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  line-height: 1.5;
+  position: relative;
+  contain: content; /* Улучшает производительность рендеринга */
+}
+
+/* Стили для вывода в консоль */
+.console-output .error {
+  color: #ff5555;
+}
+
+.console-output .success {
+  color: #50fa7b;
+}
+
+.console-output .input {
+  color: #8be9fd;
+}
+
+.console-output .output {
+  color: #f8f8f2;
+}
+
+.console-output .warning {
+  color: #ffb86c;
+}
+
+/* Стили для интерактивной консоли */
+.console-input-line {
+  display: flex;
+  align-items: flex-start;
+  margin: 2px 0;
+}
+
+.console-line {
+  display: flex;
+  align-items: flex-start;
+  margin: 2px 0;
+}
+
+.console-prompt {
+  color: var(--accent-color);
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+.console-input-text {
+  flex: 1;
+  min-height: 1em;
+  outline: none;
+  color: var(--text-primary);
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.console-text {
+  color: var(--text-primary);
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Стили для развернутой консоли */
+.output-console.maximized {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+}
+
+/* Стили для уведомления о сокращении вывода */
+.truncated-notice {
+  background-color: rgba(255, 184, 108, 0.1);
+  padding: 5px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+/* Анимации для консоли */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+  .console-tabs {
+    display: flex;
+  }
+  
+  .console-container {
+    flex-direction: column;
+    height: 300px;
+  }
+
+  .output-console {
+    display: none;
+    height: calc(300px - 41px); /* Высота контейнера минус высота вкладок */
+    border-left: none;
+  }
+
+  .output-console.active {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .editor-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .editor-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .run-code-button,
+  .save-button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Стили для уведомлений */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: var(--border-radius);
+  color: white;
+  font-family: "Gotham Pro", Arial, sans-serif;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.notification.success {
+  background-color: #50fa7b;
+  color: #282a36;
+}
+
+.notification.error {
+  background-color: #ff5555;
+}
+
+.notification.info {
+  background-color: var(--accent-color);
+}
+
+/* Анимация для курсора в консоли */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.console-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background-color: var(--accent-color);
+  margin-left: 2px;
+  animation: blink 1s infinite;
+  vertical-align: middle;
+}
+
+/* Анимация для кнопок */
+.run-code-button,
+.save-button,
+.console-control-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.run-code-button::after,
+.save-button::after,
+.console-control-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+.run-code-button:active::after,
+.save-button:active::after,
+.console-control-button:active::after {
+  animation: ripple 0.6s ease-out;
+}
+
+.output-line {
+  contain: content; /* Улучшает производительность рендеринга */
+  will-change: transform; /* Оптимизация для GPU */
+}

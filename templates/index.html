@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGICODE - Добро пожаловать!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/animations.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="content">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo">LOGICODE</div>
+            </div>
+            <a href="auth" class="login-btn">
+                <span class="text-login">Войти</span>
+            </a>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="title fade-in">Время для креативных идей</h1>
+                <p class="subtitle slide-in">Наслаждайтесь качественным веб-редактором кода со встроенной музыкой, Chat GPT и другими инструментами</p>
+                <div class="cta-container">
+                    <a href="auth" class="cta-button slide-in">Продолжить</a>
+                </div>
+                <div class="icon-list fade-in-up">
+                    <div class="icon">
+                        <svg class="svg-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M41.66 4.16L16.66 4.16C14.37 4.16 12.5 6.04 12.5 8.33L12.5 33.33C12.5 35.62 14.37 37.5 16.66 37.5L41.66 37.5C43.95 37.5 45.83 35.62 45.83 33.33L45.83 8.33C45.83 6.04 43.95 4.16 41.66 4.16ZM37.5 14.58L31.25 14.58L31.25 26.04C31.25 28.91 28.91 31.25 26.04 31.25C23.16 31.25 20.83 28.91 20.83 26.04C20.83 23.16 23.16 20.83 26.04 20.83C27.22 20.83 28.29 21.22 29.16 21.89L29.16 10.41L37.5 10.41L37.5 14.58ZM8.33 12.5L4.16 12.5L4.16 41.66C4.16 43.95 6.04 45.83 8.33 45.83L37.5 45.83L37.5 41.66L8.33 41.66L8.33 12.5Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div class="icon">
+                        <svg class="svg-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M43.75 10.417L43.75 39.583C43.75 41.875 41.875 43.75 39.583 43.75L10.417 43.75C8.125 43.75 6.25 41.875 6.25 39.583L6.25 10.417C6.25 8.125 8.125 6.25 10.417 6.25L39.583 6.25C41.875 6.25 43.75 8.125 43.75 10.417ZM22.916 34.3955L18.541 29.125C18.1035 28.6035 17.3125 28.625 16.916 29.166L11.7285 35.833C11.1875 36.5205 11.666 37.5205 12.541 37.5205L37.5205 37.5205C38.375 37.5205 38.875 36.541 38.3535 35.8535L31.041 26.1035C30.625 25.541 29.791 25.541 29.375 26.083L22.916 34.3955Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div class="icon">
+                        <svg class="svg-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M38.54 20.83L47.7 43.75L43.21 43.75L40.71 37.5L32.19 37.5L29.69 43.75L25.21 43.75L34.37 20.83L38.54 20.83ZM20.83 4.16L20.83 8.33L33.33 8.33L33.33 12.5L29.23 12.5C27.62 17.33 25.06 21.8 21.69 25.62C23.19 26.96 24.82 28.15 26.55 29.18L24.99 33.09C22.75 31.82 20.66 30.31 18.75 28.59C15.02 31.96 10.62 34.48 5.83 35.98L4.71 31.96C8.81 30.65 12.6 28.49 15.81 25.62C13.43 22.93 11.45 19.91 9.93 16.66L14.59 16.66C15.75 18.81 17.15 20.82 18.75 22.66C21.35 19.65 23.4 16.21 24.81 12.5L4.16 12.5L4.16 8.33L16.66 8.33L16.66 4.16L20.83 4.16ZM36.45 26.84L33.86 33.33L39.05 33.33L36.45 26.84Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div class="icon">
+                        <svg class="svg-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M41.66 45.83L13.54 45.83C11.6 45.83 9.75 45.06 8.38 43.69C7.01 42.33 6.25 40.47 6.25 38.54L6.25 10.41C6.25 8.75 6.9 7.16 8.08 5.99C9.25 4.82 10.84 4.16 12.5 4.16L41.66 4.16C42.21 4.16 42.74 4.38 43.13 4.77C43.53 5.16 43.75 5.69 43.75 6.25L43.75 43.75C43.75 44.3 43.53 44.83 43.13 45.22C42.74 45.61 42.21 45.83 41.66 45.83ZM39.58 41.66L39.58 35.41L13.54 35.41C12.71 35.41 11.91 35.74 11.33 36.33C10.74 36.91 10.41 37.71 10.41 38.54C10.41 39.37 10.74 40.16 11.33 40.75C11.91 41.33 12.71 41.66 13.54 41.66L39.58 41.66ZM20.83 8.33L20.83 25L28.12 20.83L35.41 25L35.41 8.33L20.83 8.33Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p class="copyright">© 2025 LOGICODE, Inc</p>
+                    <p class="support-text">Проект реализован при поддержке голубя</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Контакты</a>
+                    <a href="#" class="footer-link">Политика конфиденциальности</a>
+                    <a href="#" class="footer-link">Условия использования</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

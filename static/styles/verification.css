@@ -1,0 +1,478 @@
+/* Стили для полей ввода кода */
+.verification-code-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  width: 100%;
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-delay: 0.5s;
+  opacity: 0;
+}
+
+.verification-code-input {
+  width: 50px;
+  height: 60px;
+  background-color: var(--bg-card);
+  border: none;
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  font-family: "Gotham Pro", Arial, sans-serif;
+  font-size: 24px;
+  text-align: center;
+  transition: all 0.3s;
+  padding: 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(0);
+}
+
+.verification-code-input:focus {
+  background-color: var(--bg-card-hover);
+  outline: none;
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 8px 15px rgba(154, 72, 255, 0.5);
+}
+
+.verification-info {
+  margin-bottom: 30px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.typing-text {
+  position: relative;
+  width: 100%;
+  opacity: 1;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.resend-code {
+  margin-top: 20px;
+  font-size: 14px;
+  text-align: center;
+  animation: fadeIn 1s ease-out forwards;
+  animation-delay: 1.2s;
+  opacity: 0;
+}
+
+.timer {
+  color: var(--accent-color);
+  font-weight: bold;
+  position: relative;
+  display: inline-block;
+}
+
+.timer::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-color);
+  opacity: 0.5;
+}
+
+/* Анимация для успешного ввода */
+@keyframes success-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(154, 72, 255, 0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.success-animation {
+  animation: success-pulse 0.6s ease-in-out;
+}
+
+/* Стили для кнопки "Вернуться назад" */
+.back-button-container {
+  margin-top: 30px;
+  text-align: center;
+  animation: fadeIn 1s ease-out forwards;
+  animation-delay: 1.5s;
+  opacity: 0;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  transition: all 0.3s;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+}
+
+.back-button i {
+  margin-right: 8px;
+  transition: transform 0.3s;
+}
+
+.back-button:hover {
+  color: var(--accent-color);
+  background-color: rgba(154, 72, 255, 0.1);
+}
+
+.back-button:hover i {
+  transform: translateX(-5px);
+}
+
+/* Стили для уведомления */
+.notification {
+  position: fixed;
+  bottom: 20px;
+  right: -350px; /* Увеличиваем отступ для полного скрытия */
+  background-color: var(--bg-sidebar);
+  color: var(--text-primary);
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  transition: right 0.5s ease, transform 0.3s ease;
+  border-left: 4px solid var(--accent-color);
+  max-width: 320px;
+  width: calc(100% - 40px);
+}
+
+.notification.show {
+  right: 20px;
+  animation: notificationBounce 0.5s ease;
+}
+
+@keyframes notificationBounce {
+  0% {
+    transform: translateX(50px);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+}
+
+.notification-content i {
+  color: var(--accent-color);
+  font-size: 20px;
+  margin-right: 12px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Плавающие элементы */
+.floating-elements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-element {
+  position: absolute;
+  color: rgba(187, 134, 252, 0.2);
+  font-size: 24px;
+  animation: float 15s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.floating-element:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  font-size: 30px;
+}
+
+.floating-element:nth-child(2) {
+  top: 30%;
+  right: 20%;
+  font-size: 36px;
+}
+
+.floating-element:nth-child(3) {
+  bottom: 30%;
+  left: 30%;
+  font-size: 28px;
+}
+
+.floating-element:nth-child(4) {
+  bottom: 20%;
+  right: 30%;
+  font-size: 32px;
+}
+
+.floating-element:nth-child(5) {
+  top: 50%;
+  left: 50%;
+  font-size: 26px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(20px) rotate(-5deg);
+  }
+}
+
+/* Анимация загрузки */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(18, 18, 18, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.loading-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  position: relative;
+}
+
+.double-bounce1,
+.double-bounce2 {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  opacity: 0.6;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.double-bounce2 {
+  animation-delay: -1.0s;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: scale(0.0);
+  }
+  50% {
+    transform: scale(1.0);
+  }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Стили для ошибки */
+.error-message {
+  color: #ff6b6b;
+  margin-top: 15px;
+  text-align: center;
+  animation: shake 0.5s ease-in-out;
+  padding: 10px;
+  border-radius: var(--border-radius);
+  background-color: rgba(255, 107, 107, 0.1);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Стили для логотипа */
+.logo {
+  margin-bottom: 20px;
+  width: 120px;
+  height: auto;
+  position: relative;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.logo-img {
+  width: 100%;
+  height: auto;
+  animation: logoFloat 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Адаптивные стили */
+@media (max-width: 768px) {
+  .verification-code-container {
+    gap: 8px;
+  }
+
+  .verification-code-input {
+    width: 40px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .floating-element {
+    font-size: 20px;
+  }
+
+  .floating-element:nth-child(1) {
+    font-size: 24px;
+  }
+  .floating-element:nth-child(2) {
+    font-size: 28px;
+  }
+  .floating-element:nth-child(3) {
+    font-size: 22px;
+  }
+  .floating-element:nth-child(4) {
+    font-size: 26px;
+  }
+  .floating-element:nth-child(5) {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .verification-code-container {
+    gap: 6px;
+  }
+
+  .verification-code-input {
+    width: 35px;
+    height: 45px;
+    font-size: 18px;
+  }
+
+  .verification-info {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .notification {
+    width: calc(100% - 40px);
+    max-width: 300px;
+  }
+
+  .floating-element {
+    font-size: 16px;
+  }
+
+  .floating-element:nth-child(1) {
+    font-size: 20px;
+  }
+  .floating-element:nth-child(2) {
+    font-size: 24px;
+  }
+  .floating-element:nth-child(3) {
+    font-size: 18px;
+  }
+  .floating-element:nth-child(4) {
+    font-size: 22px;
+  }
+  .floating-element:nth-child(5) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .verification-code-container {
+    gap: 4px;
+  }
+
+  .verification-code-input {
+    width: 30px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .logo {
+    width: 100px;
+  }
+}

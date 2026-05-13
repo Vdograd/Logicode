@@ -1,0 +1,55 @@
+
+/* Обновленный файл static/styles/themes/dark.css */
+:root {
+  --bg-dark: #121212;
+  --bg-sidebar: #1e1e1e;
+  --bg-header: #1e1e1e;
+  --bg-card: #2d2d2d;
+  --bg-card-hover: #3d3d3d;
+  --text-primary: #ffffff;
+  --text-secondary: #b8b8b8;
+  --text-muted: #a8a8a8;
+  --accent-color: #bb86fc;
+  --accent-color-rgb: 187, 134, 252;
+  --divider-color: #333333;
+  --transition-speed: 0.3s;
+  --border-radius: 8px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  --box-shadow: rgba(187, 134, 252, 0.5);
+  
+  /* Добавляем новую переменную для текста на кнопках */
+  --button-text-color: #121212; /* Темный цвет для текста на кнопках */
+}
+
+/* Специальные стили для кнопки "Редактировать профиль" в темной теме */
+.edit-profile-btn {
+  /* Изначально: прозрачный фон с акцентным текстом */
+  background-color: transparent;
+  color: var(--accent-color) !important;
+  border: 2px solid var(--accent-color);
+  font-weight: bold;
+  transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+}
+
+.edit-profile-btn:hover {
+  /* При наведении: акцентный фон с темным текстом */
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(187, 134, 252, 0.3);
+}
+
+/* Стили для остальных кнопок */
+.btn-primary, 
+.theme-preview-btn, 
+.btn-save,
+.avatar-upload-btn:hover {
+  color: var(--button-text-color) !important;
+  font-weight: bold;
+}
+
+/* Стили для модального окна */
+.modal .btn-save {
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+}

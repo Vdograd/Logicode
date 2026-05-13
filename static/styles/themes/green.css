@@ -1,0 +1,55 @@
+
+/* Обновленный файл static/styles/themes/green.css */
+:root {
+  --bg-dark: #0a1f0a;
+  --bg-sidebar: #0f2f0f;
+  --bg-header: #0f2f0f;
+  --bg-card: #153f15;
+  --bg-card-hover: #1e5e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #b8b8b8;
+  --text-muted: #a8a8a8;
+  --accent-color: #4caf50;
+  --accent-color-rgb: 76, 175, 80;
+  --divider-color: #1a4a1a;
+  --transition-speed: 0.3s;
+  --border-radius: 8px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --box-shadow: rgba(76, 175, 80, 0.5);
+  
+  /* Добавляем новую переменную для текста на кнопках */
+  --button-text-color: #0a1f0a; /* Темно-зеленый цвет для текста на кнопках */
+}
+
+/* Специальные стили для кнопки "Редактировать профиль" в зеленой теме */
+.edit-profile-btn {
+  /* Изначально: прозрачный фон с акцентным текстом */
+  background-color: transparent;
+  color: var(--accent-color) !important;
+  border: 2px solid var(--accent-color);
+  font-weight: bold;
+  transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+}
+
+.edit-profile-btn:hover {
+  /* При наведении: акцентный фон с темно-зеленым текстом */
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Стили для остальных кнопок */
+.btn-primary, 
+.theme-preview-btn, 
+.btn-save,
+.avatar-upload-btn:hover {
+  color: var(--button-text-color) !important;
+  font-weight: bold;
+}
+
+/* Стили для модального окна */
+.modal .btn-save {
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+}

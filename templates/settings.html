@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>LOGICODE - Настройки</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/css_4.css') }}" />
+    <!-- Подключаем выбранную тему -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/themes/' + theme + '.css') }}" id="theme-stylesheet" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили для страницы настроек */
+        .settings-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Стили для сайдбара настроек */
+        .settings-sidebar {
+            width: 280px;
+            background-color: var(--bg-sidebar);
+            height: 100vh;
+            overflow-y: auto;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 20px 15px;
+            z-index: 200;
+            transition: transform var(--transition-speed);
+            animation: fadeInLeft 0.7s ease-out;
+        }
+
+        .settings-sidebar__divider {
+            height: 2.5px;
+            background-color: var(--divider-color);
+            margin: 15px 0;
+            border-radius: 2px;
+        }
+
+        .settings-sidebar__title {
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding: 0 15px;
+        }
+
+        .settings-sidebar__nav {
+            margin-bottom: 20px;
+        }
+
+        .settings-sidebar__link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            color: var(--text-secondary);
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            font-size: 15px;
+            border-radius: var(--border-radius);
+            transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .settings-sidebar__link:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .settings-sidebar__link.active {
+            background-color: var(--accent-color);
+            color: var(--bg-dark);
+        }
+
+        .settings-sidebar__link i {
+            width: 20px;
+            text-align: center;
+            color: var(--accent-color);
+            font-size: 18px;
+            transition: transform var(--transition-speed);
+        }
+
+        .settings-sidebar__link.active i {
+            color: var(--bg-dark);
+        }
+
+        .settings-sidebar__link:hover i {
+            transform: scale(1.2);
+        }
+
+        .settings-sidebar__back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: var(--text-secondary);
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            font-size: 15px;
+            border-radius: var(--border-radius);
+            transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .settings-sidebar__back:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .settings-sidebar__back i {
+            color: var(--accent-color);
+        }
+
+        /* Стили для основного контента настроек */
+        .settings-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            width: calc(100% - 280px);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .settings-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-section__title {
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            color: var(--text-primary);
+            font-size: 24px;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .settings-section__title::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: width var(--transition-speed);
+        }
+
+        .settings-section__title:hover::after {
+            width: 100%;
+        }
+
+        /* Новые стили для форм настроек в стиле Discord */
+        .settings-form {
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+            width: 100%;
+        }
+
+        .settings-form__group {
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .settings-form__title {
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 10px;
+            transition: color var(--transition-speed);
+        }
+
+        .settings-form__description {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            transition: color var(--transition-speed);
+            font-family: "Gotham Pro", Arial, sans-serif;
+        }
+
+        .settings-form__control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .settings-form__input,
+        .settings-form__select,
+        .settings-form__textarea {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--divider-color);
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: "Gotham Pro", Arial, sans-serif;
+            width: 100%;
+            transition: border-color var(--transition-speed);
+        }
+
+        .settings-form__input:focus,
+        .settings-form__select:focus,
+        .settings-form__textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        .settings-form__button {
+            background-color: var(--accent-color);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform var(--transition-speed);
+        }
+
+        .settings-form__button:hover {
+            transform: scale(1.05);
+        }
+
+        .settings-form__file {
+            display: none;
+        }
+
+        .settings-form__file-label {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--divider-color);
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            color: var(--text-secondary);
+            font-family: "Gotham Pro", Arial, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color var(--transition-speed), color var(--transition-speed);
+            flex: 1;
+        }
+
+        .settings-form__file-label:hover {
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+        }
+
+        .settings-form__divider {
+            height: 1px;
+            background-color: var(--divider-color);
+            margin: 25px 0;
+        }
+
+        .settings-form__label {
+            display: block;
+            color: var(--text-secondary);
+            font-family: "Gotham Pro", Arial, sans-serif;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .settings-form__range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .settings-form__range {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 5px;
+            background: var(--divider-color);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .settings-form__range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+            transition: transform var(--transition-speed);
+        }
+
+        .settings-form__range::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .settings-form__range-value {
+            color: var(--text-secondary);
+            font-family: "Gotham Pro", Arial, sans-serif;
+            font-size: 14px;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .settings-form__checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-form__checkbox {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--divider-color);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .settings-form__checkbox:checked {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .settings-form__checkbox:checked::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--bg-dark);
+            font-size: 12px;
+        }
+
+        .settings-form__switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .settings-form__switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .settings-form__slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--divider-color);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .settings-form__slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 3px;
+            background-color: var(--text-secondary);
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .settings-form__slider {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        input:checked + .settings-form__slider:before {
+            transform: translateX(26px);
+            background-color: var(--bg-dark);
+        }
+
+        /* Стили для таблицы */
+        .settings-form__table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .settings-form__table-row {
+            display: flex;
+            border-bottom: 1px solid var(--divider-color);
+        }
+
+        .settings-form__table-header {
+            font-weight: bold;
+            color: var(--text-primary);
+            background-color: var(--bg-dark);
+        }
+
+        .settings-form__table-cell {
+            flex: 1;
+            padding: 10px;
+            color: var(--text-secondary);
+            font-family: "Gotham Pro", Arial, sans-serif;
+        }
+
+        .settings-form__table-row:hover .settings-form__table-cell {
+            color: var(--text-primary);
+        }
+
+        /* Расширенные стили для истории входов */
+        .login-history {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--divider-color);
+            border-radius: var(--border-radius);
+            background-color: var(--bg-dark);
+        }
+
+        .login-history__item {
+            display: flex;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--divider-color);
+            transition: background-color var(--transition-speed);
+        }
+
+        .login-history__item:last-child {
+            border-bottom: none;
+        }
+
+        .login-history__item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .login-history__icon {
+            margin-right: 15px;
+            color: var(--accent-color);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-history__content {
+            flex: 1;
+        }
+
+        .login-history__title {
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            color: var(--text-primary);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .login-history__details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-family: "Gotham Pro", Arial, sans-serif;
+        }
+
+        .login-history__status {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .login-history__status--success {
+            color: #4caf50;
+        }
+
+        .login-history__status--failed {
+            color: #f44336;
+        }
+
+        .login-history__status i {
+            margin-right: 5px;
+        }
+
+        /* Стили для модального окна верификации */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--bg-sidebar);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+            animation: fadeIn 0.5s ease-out;
+            font-family: "Gotham Pro", Arial, sans-serif;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: width var(--transition-speed);
+        }
+
+        .modal-title:hover::after {
+            width: 100px;
+        }
+
+        .modal-content {
+            margin-bottom: 20px;
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: "Gotham Pro", Arial, sans-serif;
+        }
+
+        .modal-email {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Стили для полей ввода кода верификации */
+        .verification-code-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            width: 100%;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 1;
+        }
+
+        .verification-code-input {
+            width: 45px;
+            height: 55px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--divider-color);
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-family: "Gotham Pro", Arial, sans-serif;
+            font-size: 22px;
+            text-align: center;
+            transition: all 0.3s;
+            padding: 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+        }
+
+        .verification-code-input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .resend-code {
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 1;
+        }
+
+        .timer {
+            color: var(--accent-color);
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+        }
+
+        .timer::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent-color);
+            opacity: 0.5;
+        }
+
+        .resend-link {
+            color: var(--accent-color);
+            cursor: pointer;
+            transition: color var(--transition-speed), text-shadow var(--transition-speed);
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+        }
+
+        .resend-link:hover {
+            color: var(--text-primary);
+            text-shadow: 0 0 8px var(--accent-color);
+        }
+
+        .resend-link::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s;
+        }
+
+        .resend-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .modal-button {
+            background-color: var(--accent-color);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-button:active {
+            transform: translateY(-1px);
+        }
+
+        .modal-button--cancel {
+            background-color: transparent;
+            border: 1px solid var(--divider-color);
+            color: var(--text-secondary);
+        }
+
+        .modal-button--cancel:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .modal-button i {
+            font-size: 14px;
+            transition: transform var(--transition-speed);
+        }
+
+        .modal-button:hover i {
+            transform: translateX(3px);
+        }
+
+        .modal-button--cancel:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* Стили для уведомлений */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: -350px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-primary);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            transition: right 0.5s ease, transform 0.3s ease;
+            border-left: 4px solid;
+            max-width: 320px;
+            width: calc(100% - 40px);
+        }
+
+        .notification.show {
+            right: 20px;
+            animation: notificationBounce 0.5s ease;
+        }
+
+        .notification--success {
+            border-color: #4caf50;
+        }
+
+        .notification--error {
+            border-color: #f44336;
+        }
+
+        .notification--info {
+            border-color: var(--accent-color);
+        }
+
+        @keyframes notificationBounce {
+            0% {
+                transform: translateX(50px);
+            }
+            50% {
+                transform: translateX(-10px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .notification-icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .notification--success .notification-icon {
+            color: #4caf50;
+        }
+
+        .notification--error .notification-icon {
+            color: #f44336;
+        }
+
+        .notification--info .notification-icon {
+            color: var(--accent-color);
+        }
+
+        .notification-message {
+            flex: 1;
+        }
+
+        .notification-close {
+            margin-left: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+
+        .notification-close:hover {
+            color: var(--text-primary);
+        }
+
+        /* Стили для индикатора загрузки */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--text-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Стили для ошибок валидации */
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .settings-form__input.error {
+            border-color: #f44336;
+        }
+
+        /* Адаптивные стили */
+        @media (max-width: 992px) {
+            .settings-sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+
+            .settings-sidebar.active {
+                transform: translateX(0);
+            }
+
+            .settings-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+        }
+
+        /* Стили для мобильного меню */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background-color: var(--accent-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform var(--transition-speed);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .mobile-menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-5px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile menu toggle -->
+    <div class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="settings-container">
+        <!-- Settings Sidebar -->
+        <aside class="settings-sidebar" id="settingsSidebar">
+            <a href="{{ url_for('home') }}" class="settings-sidebar__back">
+                <i class="fas fa-arrow-left"></i> Вернуться на главную
+            </a>
+            
+            <div class="settings-sidebar__title">Настройки</div>
+            
+            <nav class="settings-sidebar__nav">
+                <a href="#general" class="settings-sidebar__link active" data-section="general">
+                    <i class="fas fa-cog"></i> Общие настройки
+                </a>
+                <a href="#security" class="settings-sidebar__link" data-section="security">
+                    <i class="fas fa-shield-alt"></i> Безопасность
+                </a>
+                <a href="#appearance" class="settings-sidebar__link" data-section="appearance">
+                    <i class="fas fa-palette"></i> Внешний вид
+                </a>
+                <a href="#privacy" class="settings-sidebar__link" data-section="privacy">
+                    <i class="fas fa-user-shield"></i> Конфиденциальность
+                </a>
+            </nav>
+            
+            <div class="settings-sidebar__divider"></div>
+            
+            <div class="settings-sidebar__title">Поддержка</div>
+            
+            <nav class="settings-sidebar__nav">
+                <a href="#help" class="settings-sidebar__link" data-section="help">
+                    <i class="fas fa-question-circle"></i> Помощь
+                </a>
+                <a href="#feedback" class="settings-sidebar__link" data-section="feedback">
+                    <i class="fas fa-comment-alt"></i> Обратная связь
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Settings Content -->
+        <main class="settings-content">
+            <!-- General Settings Section -->
+            <section id="general-section" class="settings-section active">
+                <h2 class="settings-section__title">Общие настройки</h2>
+    
+                <div class="settings-form">
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Информация профиля</h3>
+                        <p class="settings-form__description">Управление основной информацией вашего профиля.</p>
+                        <div class="settings-form__control">
+                            <input type="text" class="settings-form__input" placeholder="Имя пользователя" value="{{ nickname }}">
+                        </div>
+                        <div class="settings-form__control">
+                            <input type="email" class="settings-form__input" placeholder="Email" value="{{ email }}" disabled>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Настройки аккаунта</h3>
+                        <p class="settings-form__description">Управление настройками вашего аккаунта.</p>
+                        <div class="settings-form__control">
+                            <div class="settings-form__checkbox-container">
+                                <input type="checkbox" id="show-online-status" class="settings-form__checkbox" checked>
+                                <label for="show-online-status">Показывать статус онлайн</label>
+                            </div>
+                        </div>
+                        <div class="settings-form__control">
+                            <div class="settings-form__checkbox-container">
+                                <input type="checkbox" id="show-current-activity" class="settings-form__checkbox" checked>
+                                <label for="show-current-activity">Показывать текущую активность</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Section -->
+            <section id="security-section" class="settings-section">
+                <h2 class="settings-section__title">Безопасность</h2>
+    
+                <div class="settings-form">
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Изменение пароля</h3>
+                        <p class="settings-form__description">Обновите ваш пароль для повышения безопасности.</p>
+                        <form id="change-password-form">
+                            <div class="settings-form__control">
+                                <input type="password" id="current-password" class="settings-form__input" placeholder="Текущий пароль">
+                                <div class="error-message" id="current-password-error"></div>
+                            </div>
+                            <div class="settings-form__control">
+                                <input type="password" id="new-password" class="settings-form__input" placeholder="Новый пароль">
+                                <div class="error-message" id="new-password-error"></div>
+                            </div>
+                            <div class="settings-form__control">
+                                <input type="password" id="confirm-password" class="settings-form__input" placeholder="Подтвердите новый пароль">
+                                <div class="error-message" id="confirm-password-error"></div>
+                            </div>
+                            <div class="settings-form__control">
+                                <button type="submit" id="change-password-btn" class="settings-form__button">Изменить пароль</button>
+                            </div>
+                        </form>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Изменение email</h3>
+                        <p class="settings-form__description">Обновите ваш email адрес.</p>
+                        <div class="settings-form__control">
+                            <input type="email" class="settings-form__input" placeholder="Текущий email" value="{{ email }}" disabled>
+                        </div>
+                        <div class="settings-form__control">
+                            <input type="email" class="settings-form__input" placeholder="Новый email">
+                        </div>
+                        <div class="settings-form__control">
+                            <input type="password" class="settings-form__input" placeholder="Пароль для подтверждения">
+                        </div>
+                        <div class="settings-form__control">
+                            <button class="settings-form__button">Изменить email</button>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Двухфакторная аутентификация</h3>
+                        <p class="settings-form__description">Настройка двухфакторной аутентификации для дополнительной защиты.</p>
+                        <div class="settings-form__control">
+                            <label class="settings-form__switch">
+                                <input type="checkbox">
+                                <span class="settings-form__slider"></span>
+                            </label>
+                            <span>Включить двухфакторную аутентификацию</span>
+                        </div>
+                        <div class="settings-form__control" style="display: none;">
+                            <img src="https://via.placeholder.com/150" alt="QR код для 2FA">
+                            <p>Отсканируйте QR-код с помощью приложения аутентификации (Google Authenticator, Authy и т.д.)</p>
+                            <input type="text" class="settings-form__input" placeholder="Введите код подтверждения">
+                            <button class="settings-form__button">Подтвердить</button>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">История входов</h3>
+                        <p class="settings-form__description">Просмотр истории входов в ваш аккаунт.</p>
+                        <div class="login-history">
+                            <div class="login-history__item">
+                                <div class="login-history__icon">
+                                    <i class="fas fa-laptop"></i>
+                                </div>
+                                <div class="login-history__content">
+                                    <div class="login-history__title">Windows 10 - Chrome</div>
+                                    <div class="login-history__details">
+                                        <span>26.04.2023, 15:30 • IP: 192.168.1.1 • Москва, Россия</span>
+                                        <div class="login-history__status login-history__status--success">
+                                            <i class="fas fa-check-circle"></i> Успешно
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="login-history__item">
+                                <div class="login-history__icon">
+                                    <i class="fas fa-laptop"></i>
+                                </div>
+                                <div class="login-history__content">
+                                    <div class="login-history__title">Windows 10 - Firefox</div>
+                                    <div class="login-history__details">
+                                        <span>25.04.2023, 10:15 • IP: 192.168.1.1 • Москва, Россия</span>
+                                        <div class="login-history__status login-history__status--success">
+                                            <i class="fas fa-check-circle"></i> Успешно
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="login-history__item">
+                                <div class="login-history__icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="login-history__content">
+                                    <div class="login-history__title">Android - Chrome Mobile</div>
+                                    <div class="login-history__details">
+                                        <span>24.04.2023, 18:45 • IP: 192.168.1.100 • Москва, Россия</span>
+                                        <div class="login-history__status login-history__status--success">
+                                            <i class="fas fa-check-circle"></i> Успешно
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="login-history__item">
+                                <div class="login-history__icon">
+                                    <i class="fas fa-tablet-alt"></i>
+                                </div>
+                                <div class="login-history__content">
+                                    <div class="login-history__title">iPad - Safari</div>
+                                    <div class="login-history__details">
+                                        <span>23.04.2023, 14:20 • IP: 192.168.1.105 • Москва, Россия</span>
+                                        <div class="login-history__status login-history__status--failed">
+                                            <i class="fas fa-times-circle"></i> Неудачно
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="login-history__item">
+                                <div class="login-history__icon">
+                                    <i class="fas fa-laptop"></i>
+                                </div>
+                                <div class="login-history__content">
+                                    <div class="login-history__title">macOS - Safari</div>
+                                    <div class="login-history__details">
+                                        <span>22.04.2023, 09:10 • IP: 192.168.1.110 • Санкт-Петербург, Россия</span>
+                                        <div class="login-history__status login-history__status--success">
+                                            <i class="fas fa-check-circle"></i> Успешно
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appearance Section -->
+            <section id="appearance-section" class="settings-section">
+                <h2 class="settings-section__title">Внешний вид</h2>
+    
+                <div class="settings-form">
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Загрузка собственной темы CSS</h3>
+                        <p class="settings-form__description">Загрузите собственную тему CSS для персонализации интерфейса.</p>
+                        <div class="settings-form__control">
+                            <input type="file" id="custom-theme" class="settings-form__file" accept=".css">
+                            <label for="custom-theme" class="settings-form__file-label">Выбрать файл</label>
+                            <button class="settings-form__button">Загрузить</button>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Язык интерфейса</h3>
+                        <p class="settings-form__description">Выберите предпочитаемый язык интерфейса.</p>
+                        <div class="settings-form__control">
+                            <select class="settings-form__select">
+                                <option value="ru">Русский</option>
+                                <option value="en">English</option>
+                                <option value="de">Deutsch</option>
+                                <option value="fr">Français</option>
+                                <option value="es">Español</option>
+                            </select>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Настройки шрифта</h3>
+                        <p class="settings-form__description">Настройте размер и стиль шрифта.</p>
+                        <div class="settings-form__control">
+                            <label class="settings-form__label">Размер шрифта</label>
+                            <div class="settings-form__range-container">
+                                <input type="range" min="12" max="20" value="16" class="settings-form__range">
+                                <span class="settings-form__range-value">16px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Privacy Section -->
+            <section id="privacy-section" class="settings-section">
+                <h2 class="settings-section__title">Конфиденциальность</h2>
+    
+                <div class="settings-form">
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Настройки приватности</h3>
+                        <p class="settings-form__description">Управление настройками приватности вашего профиля.</p>
+                        <div class="settings-form__control">
+                            <label class="settings-form__label">Кто может видеть мой профиль</label>
+                            <select class="settings-form__select">
+                                <option value="all">Все пользователи</option>
+                                <option value="friends">Только друзья</option>
+                                <option value="nobody">Никто</option>
+                            </select>
+                        </div>
+                        <div class="settings-form__control">
+                            <label class="settings-form__label">Кто может отправлять мне сообщения</label>
+                            <select class="settings-form__select">
+                                <option value="all">Все пользователи</option>
+                                <option value="friends">Только друзья</option>
+                                <option value="nobody">Никто</option>
+                            </select>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Данные аккаунта</h3>
+                        <p class="settings-form__description">Просмотр и управление данными вашего аккаунта.</p>
+                        <div class="settings-form__control">
+                            <button class="settings-form__button">Скачать мои данные</button>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Удаление аккаунта</h3>
+                        <p class="settings-form__description">Удаление вашего аккаунта и всех связанных данных.</p>
+                        <div class="settings-form__control">
+                            <button class="settings-form__button" style="background-color: #e74c3c;">Удалить аккаунт</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Help Section -->
+            <section id="help-section" class="settings-section">
+                <h2 class="settings-section__title">Помощь</h2>
+    
+                <div class="settings-form">
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Документация</h3>
+                        <p class="settings-form__description">Просмотр документации по использованию платформы.</p>
+                        <div class="settings-form__control">
+                            <a href="#" class="settings-form__button">Открыть документацию</a>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Часто задаваемые вопросы</h3>
+                        <p class="settings-form__description">Ответы на часто задаваемые вопросы.</p>
+                        <div class="settings-form__control">
+                            <a href="#" class="settings-form__button">Открыть FAQ</a>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Связь с поддержкой</h3>
+                        <p class="settings-form__description">Свяжитесь с нашей службой поддержки.</p>
+                        <div class="settings-form__control">
+                            <textarea class="settings-form__textarea" rows="5" placeholder="Опишите вашу проблему или вопрос"></textarea>
+                        </div>
+                        <div class="settings-form__control">
+                            <button class="settings-form__button">Отправить запрос</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feedback Section -->
+            <section id="feedback-section" class="settings-section">
+                <h2 class="settings-section__title">Обратная связь</h2>
+    
+                <div class="settings-form">
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Отправить отзыв</h3>
+                        <p class="settings-form__description">Отправьте нам ваш отзыв о платформе.</p>
+                        <div class="settings-form__control">
+                            <textarea class="settings-form__textarea" rows="5" placeholder="Ваш отзыв о платформе"></textarea>
+                        </div>
+                        <div class="settings-form__control">
+                            <button class="settings-form__button">Отправить отзыв</button>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Сообщить о проблеме</h3>
+                        <p class="settings-form__description">Сообщите нам о проблеме, с которой вы столкнулись.</p>
+                        <div class="settings-form__control">
+                            <select class="settings-form__select">
+                                <option value="">Выберите тип проблемы</option>
+                                <option value="bug">Ошибка в работе</option>
+                                <option value="performance">Проблемы с производительностью</option>
+                                <option value="ui">Проблемы с интерфейсом</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="settings-form__control">
+                            <textarea class="settings-form__textarea" rows="5" placeholder="Опишите проблему подробно"></textarea>
+                        </div>
+                        <div class="settings-form__control">
+                            <button class="settings-form__button">Сообщить о проблеме</button>
+                        </div>
+                    </div>
+        
+                    <div class="settings-form__divider"></div>
+        
+                    <div class="settings-form__group">
+                        <h3 class="settings-form__title">Предложить улучшение</h3>
+                        <p class="settings-form__description">Предложите идею для улучшения платформы.</p>
+                        <div class="settings-form__control">
+                            <input type="text" class="settings-form__input" placeholder="Название идеи">
+                        </div>
+                        <div class="settings-form__control">
+                            <textarea class="settings-form__textarea" rows="5" placeholder="Опишите вашу идею подробно"></textarea>
+                        </div>
+                        <div class="settings-form__control">
+                            <button class="settings-form__button">Предложить улучшение</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно для верификации смены пароля -->
+    <div class="modal-overlay" id="verification-modal">
+        <div class="modal">
+            <div class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </div>
+            <h3 class="modal-title">Подтверждение смены пароля</h3>
+            <div class="modal-content">
+                <p class="modal-text">Мы отправили код подтверждения на вашу электронную почту <span class="modal-email">{{ email }}</span></p>
+                
+                <div class="verification-code-container">
+                    <input type="text" maxlength="1" class="verification-code-input" id="code1" autocomplete="off" autofocus>
+                    <input type="text" maxlength="1" class="verification-code-input" id="code2" autocomplete="off">
+                    <input type="text" maxlength="1" class="verification-code-input" id="code3" autocomplete="off">
+                    <input type="text" maxlength="1" class="verification-code-input" id="code4" autocomplete="off">
+                    <input type="text" maxlength="1" class="verification-code-input" id="code5" autocomplete="off">
+                    <input type="text" maxlength="1" class="verification-code-input" id="code6" autocomplete="off">
+                </div>
+                
+                <div class="resend-code">
+                    <span id="timer-container">Отправить код повторно через <span id="timer" class="timer">01:30</span></span>
+                    <div id="resend-link-container" style="display: none;">
+                        <a href="#" id="resend-code" class="resend-link">Отправить код повторно</a>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-button modal-button--cancel" id="cancel-verification">
+                    <i class="fas fa-arrow-left"></i> Отмена
+                </button>
+                <button class="modal-button" id="confirm-verification" disabled>
+                    Подтвердить <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="notification notification--success" id="success-notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle notification-icon"></i>
+            <div class="notification-message">Пароль успешно изменен!</div>
+            <div class="notification-close">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification notification--error" id="error-notification">
+        <div class="notification-content">
+            <i class="fas fa-exclamation-circle notification-icon"></i>
+            <div class="notification-message" id="error-message">Произошла ошибка!</div>
+            <div class="notification-close">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Получаем элементы
+            const sidebarLinks = document.querySelectorAll('.settings-sidebar__link');
+            const settingsSections = document.querySelectorAll('.settings-section');
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const settingsSidebar = document.getElementById('settingsSidebar');
+            
+            // Функция для обновления URL без перезагрузки страницы
+            function updateURL(hash) {
+                if (history.pushState) {
+                    const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + hash;
+                    window.history.pushState({path: newUrl}, '', newUrl);
+                }
+            }
+            
+            // Функция для активации секции по хэшу
+            function activateSectionByHash() {
+                let hash = window.location.hash;
+                if (!hash) {
+                    hash = '#general';
+                    updateURL(hash);
+                }
+                
+                const sectionId = hash.substring(1); // Удаляем # из хэша
+                
+                // Деактивируем все ссылки и секции
+                sidebarLinks.forEach(link => link.classList.remove('active'));
+                settingsSections.forEach(section => section.classList.remove('active'));
+                
+                // Активируем нужную ссылку и секцию
+                const activeLink = document.querySelector(`.settings-sidebar__link[data-section="${sectionId}"]`);
+                const activeSection = document.getElementById(`${sectionId}-section`);
+                
+                if (activeLink && activeSection) {
+                    activeLink.classList.add('active');
+                    activeSection.classList.add('active');
+                } else {
+                    // Если секция не найдена, активируем первую
+                    sidebarLinks[0].classList.add('active');
+                    settingsSections[0].classList.add('active');
+                }
+                
+                // На мобильных устройствах закрываем сайдбар после выбора секции
+                if (window.innerWidth <= 992) {
+                    settingsSidebar.classList.remove('active');
+                    if (mobileMenuToggle.querySelector('i')) {
+                        mobileMenuToggle.querySelector('i').classList.remove('fa-times');
+                        mobileMenuToggle.querySelector('i').classList.add('fa-bars');
+                    }
+                }
+            }
+            
+            // Обработчик клика по ссылкам в сайдбаре
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const sectionId = this.getAttribute('data-section');
+                    updateURL(`#${sectionId}`);
+                    activateSectionByHash();
+                });
+            });
+            
+            // Обработчик изменения хэша в URL
+            window.addEventListener('hashchange', activateSectionByHash);
+            
+            // Активируем секцию при загрузке страницы
+            activateSectionByHash();
+            
+            // Мобильное меню
+            if (mobileMenuToggle && settingsSidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    settingsSidebar.classList.toggle('active');
+                    
+                    // Изменяем иконку в зависимости от состояния сайдбара
+                    const icon = this.querySelector('i');
+                    if (icon) {
+                        if (settingsSidebar.classList.contains('active')) {
+                            icon.classList.remove('fa-bars');
+                            icon.classList.add('fa-times');
+                        } else {
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                    }
+                });
+            }
+            
+            // Добавляем эффект ripple для кнопок и карточек
+            const buttons = document.querySelectorAll('.settings-sidebar__link, .settings-sidebar__back, .settings-card');
+            
+            buttons.forEach((button) => {
+                button.addEventListener('click', (e) => {
+                    const x = e.clientX - e.target.getBoundingClientRect().left;
+                    const y = e.clientY - e.target.getBoundingClientRect().top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple-effect');
+                    
+                    ripple.style.width = ripple.style.height = Math.max(button.offsetWidth, button.offsetHeight) + 'px';
+                    ripple.style.left = x - ripple.offsetWidth / 2 + 'px';
+                    ripple.style.top = y - ripple.offsetHeight / 2 + 'px';
+                    
+                    button.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Добавляем эффект при наведении на ссылки в сайдбаре
+            const sidebarNavLinks = document.querySelectorAll('.settings-sidebar__link');
+            
+            sidebarNavLinks.forEach((link) => {
+                link.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('i');
+                    if (icon) {
+                        icon.classList.add('fa-beat');
+                    }
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-beat');
+                    }
+                });
+            });
+            
+            // Обновление значения ползунка размера шрифта
+            const fontSizeRange = document.querySelector('.settings-form__range');
+            const fontSizeValue = document.querySelector('.settings-form__range-value');
+            
+            if (fontSizeRange && fontSizeValue) {
+                fontSizeRange.addEventListener('input', function() {
+                    fontSizeValue.textContent = this.value + 'px';
+                });
+            }
+
+            // Функции для работы с модальным окном верификации
+            const verificationModal = document.getElementById('verification-modal');
+            const modalClose = document.getElementById('modal-close');
+            const cancelVerification = document.getElementById('cancel-verification');
+            const confirmVerification = document.getElementById('confirm-verification');
+            const changePasswordForm = document.getElementById('change-password-form');
+            const changePasswordBtn = document.getElementById('change-password-btn');
+            const successNotification = document.getElementById('success-notification');
+            const errorNotification = document.getElementById('error-notification');
+            const errorMessage = document.getElementById('error-message');
+            const notificationCloseButtons = document.querySelectorAll('.notification-close');
+
+            // Функция для показа уведомления
+            function showNotification(notificationElement, message = null) {
+                if (message && notificationElement.querySelector('.notification-message')) {
+                    notificationElement.querySelector('.notification-message').textContent = message;
+                }
+                
+                notificationElement.classList.add('show');
+                
+                // Скрываем уведомление через 5 секунд
+                setTimeout(() => {
+                    notificationElement.classList.remove('show');
+                }, 5000);
+            }
+            
+            // Закрытие уведомлений
+            notificationCloseButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const notification = this.closest('.notification');
+                    if (notification) {
+                        notification.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Открытие модального окна
+            function openVerificationModal() {
+                const verificationModal = document.getElementById('verification-modal');
+                if (verificationModal) {
+                    verificationModal.classList.add('active');
+                    console.log('Модальное окно открыто');
+                    
+                    // Фокус на первом поле ввода кода
+                    setTimeout(() => {
+                        const firstInput = document.getElementById('code1');
+                        if (firstInput) {
+                            firstInput.focus();
+                        }
+                    }, 300);
+                    
+                    // Запускаем таймер
+                    startTimer();
+                } else {
+                    console.error('Элемент модального окна не найден');
+                }
+            }
+            
+            // Закрытие модального окна
+            function closeVerificationModal() {
+                verificationModal.classList.remove('active');
+                // Сбрасываем поля ввода кода
+                const codeInputs = document.querySelectorAll('.verification-code-input');
+                codeInputs.forEach(input => {
+                    input.value = '';
+                });
+                
+                // Сбрасываем таймер
+                clearInterval(timerInterval);
+            }
+            
+            // Обработчики закрытия модального окна
+            if (modalClose) {
+                modalClose.addEventListener('click', closeVerificationModal);
+            }
+            
+            if (cancelVerification) {
+                cancelVerification.addEventListener('click', closeVerificationModal);
+            }
+            
+            // Валидация формы смены пароля
+            function validatePasswordForm() {
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                
+                const currentPasswordError = document.getElementById('current-password-error');
+                const newPasswordError = document.getElementById('new-password-error');
+                const confirmPasswordError = document.getElementById('confirm-password-error');
+                
+                let isValid = true;
+                
+                // Сбрасываем ошибки
+                currentPasswordError.textContent = '';
+                currentPasswordError.classList.remove('show');
+                document.getElementById('current-password').classList.remove('error');
+                
+                newPasswordError.textContent = '';
+                newPasswordError.classList.remove('show');
+                document.getElementById('new-password').classList.remove('error');
+                
+                confirmPasswordError.textContent = '';
+                confirmPasswordError.classList.remove('show');
+                document.getElementById('confirm-password').classList.remove('error');
+                
+                // Проверяем текущий пароль
+                if (!currentPassword) {
+                    currentPasswordError.textContent = 'Введите текущий пароль';
+                    currentPasswordError.classList.add('show');
+                    document.getElementById('current-password').classList.add('error');
+                    isValid = false;
+                }
+                
+                // Проверяем новый пароль
+                if (!newPassword) {
+                    newPasswordError.textContent = 'Введите новый пароль';
+                    newPasswordError.classList.add('show');
+                    document.getElementById('new-password').classList.add('error');
+                    isValid = false;
+                } else if (newPassword.length < 6) {
+                    newPasswordError.textContent = 'Пароль должен содержать не менее 6 символов';
+                    newPasswordError.classList.add('show');
+                    document.getElementById('new-password').classList.add('error');
+                    isValid = false;
+                } else if (currentPassword === newPassword) {
+                    newPasswordError.textContent = 'Новый пароль должен отличаться от текущего';
+                    newPasswordError.classList.add('show');
+                    document.getElementById('new-password').classList.add('error');
+                    isValid = false;
+                }
+                
+                // Проверяем подтверждение пароля
+                if (!confirmPassword) {
+                    confirmPasswordError.textContent = 'Подтвердите новый пароль';
+                    confirmPasswordError.classList.add('show');
+                    document.getElementById('confirm-password').classList.add('error');
+                    isValid = false;
+                } else if (newPassword !== confirmPassword) {
+                    confirmPasswordError.textContent = 'Пароли не совпадают';
+                    confirmPasswordError.classList.add('show');
+                    document.getElementById('confirm-password').classList.add('error');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            // Обработка отправки формы смены пароля
+            if (changePasswordForm) {
+                changePasswordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    if (validatePasswordForm()) {
+                        // Показываем индикатор загрузки на кнопке
+                        changePasswordBtn.innerHTML = '<div class="loading-spinner"></div>';
+                        changePasswordBtn.disabled = true;
+                        
+                        // Отправляем запрос на сервер для проверки текущего пароля
+                        fetch('/api/check-password', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                current_password: document.getElementById('current-password').value
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                // Если пароль верный, отправляем запрос на отправку кода верификации
+                                return fetch('/api/send-verification-code', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        action: 'change_password'
+                                    })
+                                });
+                            } else {
+                                throw new Error(data.message || 'Неверный текущий пароль');
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                // Если код отправлен успешно, открываем модальное окно верификации
+                                openVerificationModal();
+                            } else {
+                                throw new Error(data.message || 'Ошибка при отправке кода верификации');
+                            }
+                        })
+                        .catch(error => {
+                            // Показываем ошибку
+                            showNotification(errorNotification, error.message);
+                        })
+                        .finally(() => {
+                            // Восстанавливаем кнопку
+                            changePasswordBtn.innerHTML = 'Изменить пароль';
+                            changePasswordBtn.disabled = false;
+                        });
+            
+            // Удаляем демонстрационный код, который открывает модальное окно напрямую
+            /*
+            setTimeout(() => {
+                changePasswordBtn.innerHTML = 'Изменить пароль';
+                changePasswordBtn.disabled = false;
+                openVerificationModal();
+            }, 1000);
+            */
+                    }
+                });
+            }
+            
+            // Обработка полей ввода кода верификации
+            const verificationInputs = document.querySelectorAll('.verification-code-input');
+            
+            verificationInputs.forEach((input, index) => {
+                // Обработка ввода цифр
+                input.addEventListener('input', function(e) {
+                    // Разрешаем только цифры
+                    const value = e.target.value;
+                    if (!/^\d*$/.test(value)) {
+                        e.target.value = '';
+                        return;
+                    }
+                    
+                    // Если введена цифра, переходим к следующему полю
+                    if (value.length === 1 && index < verificationInputs.length - 1) {
+                        verificationInputs[index + 1].focus();
+                    }
+                    
+                    // Проверяем, заполнены ли все поля
+                    checkVerificationCompletion();
+                });
+                
+                // Обработка клавиш Backspace и Delete
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' || e.key === 'Delete') {
+                        if (e.target.value === '' && index > 0) {
+                            // Если поле пустое и нажат Backspace, переходим к предыдущему полю
+                            setTimeout(() => {
+                                verificationInputs[index - 1].focus();
+                                verificationInputs[index - 1].select();
+                            }, 10);
+                        }
+                    } else if (e.key === 'ArrowLeft' && index > 0) {
+                        // Стрелка влево - переход к предыдущему полю
+                        verificationInputs[index - 1].focus();
+                        setTimeout(() => verificationInputs[index - 1].select(), 10);
+                    } else if (e.key === 'ArrowRight' && index < verificationInputs.length - 1) {
+                        // Стрелка вправо - переход к следующему полю
+                        verificationInputs[index + 1].focus();
+                        setTimeout(() => verificationInputs[index + 1].select(), 10);
+                    }
+                });
+                
+                // Выделение всего текста при фокусе
+                input.addEventListener('focus', function() {
+                    this.select();
+                });
+                
+                // Обработка вставки из буфера обмена
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const pasteData = e.clipboardData.getData('text').trim();
+                    
+                    // Если вставляемый текст содержит только цифры и его длина подходит
+                    if (/^\d+$/.test(pasteData) && pasteData.length <= verificationInputs.length) {
+                        // Распределяем цифры по полям
+                        for (let i = 0; i < pasteData.length; i++) {
+                            if (index + i < verificationInputs.length) {
+                                verificationInputs[index + i].value = pasteData[i];
+                            }
+                        }
+                        
+                        // Устанавливаем фокус на следующее пустое поле или на последнее
+                        const nextIndex = Math.min(index + pasteData.length, verificationInputs.length - 1);
+                        verificationInputs[nextIndex].focus();
+                        
+                        // Проверяем заполнение
+                        checkVerificationCompletion();
+                    }
+                });
+            });
+            
+            // Проверка заполнения всех полей кода верификации
+            function checkVerificationCompletion() {
+                const allFilled = Array.from(verificationInputs).every(input => input.value.length === 1);
+                
+                // Активируем/деактивируем кнопку подтверждения
+                confirmVerification.disabled = !allFilled;
+                
+                if (allFilled) {
+                    // Анимация успешного заполнения
+                    verificationInputs.forEach(input => {
+                        input.classList.add('success-animation');
+                        setTimeout(() => {
+                            input.classList.remove('success-animation');
+                        }, 600);
+                    });
+                }
+            }
+            
+            // Таймер для повторной отправки кода
+            let timeLeft = 90; // 1:30 в секундах
+            const timerElement = document.getElementById('timer');
+            const timerContainer = document.getElementById('timer-container');
+            const resendLinkContainer = document.getElementById('resend-link-container');
+            let timerInterval;
+            
+            function updateTimer() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                // Форматируем время как MM:SS
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    // Показываем ссылку для повторной отправки
+                    timerContainer.style.display = 'none';
+                    resendLinkContainer.style.display = 'block';
+                    clearInterval(timerInterval);
+                } else {
+                    timeLeft--;
+                }
+            }
+            
+            // Запуск таймера
+            function startTimer() {
+                // Сбрасываем таймер
+                timeLeft = 90;
+                timerContainer.style.display = 'block';
+                resendLinkContainer.style.display = 'none';
+                
+                // Запускаем таймер
+                clearInterval(timerInterval);
+                timerInterval = setInterval(updateTimer, 1000);
+                updateTimer();
+            }
+            
+            // Обработчик для повторной отправки кода
+            document.getElementById('resend-code').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Отправляем запрос на сервер для повторной отправки кода
+                fetch('/api/send-verification-code', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'change_password'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Сбрасываем таймер
+                        startTimer();
+                        
+                        // Показываем уведомление
+                        showNotification(successNotification, 'Код подтверждения отправлен повторно');
+                    } else {
+                        throw new Error(data.message || 'Ошибка при отправке кода');
+                    }
+                })
+                .catch(error => {
+                    showNotification(errorNotification, error.message);
+                });
+            });
+            
+            // Обработчик подтверждения кода верификации
+            if (confirmVerification) {
+                confirmVerification.addEventListener('click', function() {
+                    // Собираем код из полей ввода
+                    const code = Array.from(verificationInputs).map(input => input.value).join('');
+                    
+                    // Показываем индикатор загрузки на кнопке
+                    this.innerHTML = '<div class="loading-spinner"></div>';
+                    this.disabled = true;
+                    
+                    // Отправляем запрос на сервер для проверки кода и смены пароля
+                    fetch('/api/change-password', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            verification_code: code,
+                            new_password: document.getElementById('new-password').value
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Закрываем модальное окно
+                            closeVerificationModal();
+                            
+                            // Очищаем форму смены пароля
+                            document.getElementById('current-password').value = '';
+                            document.getElementById('new-password').value = '';
+                            document.getElementById('confirm-password').value = '';
+                            
+                            // Показываем уведомление об успешной смене пароля
+                            showNotification(successNotification, 'Пароль успешно изменен');
+                        } else {
+                            throw new Error(data.message || 'Неверный код подтверждения');
+                        }
+                    })
+                    .catch(error => {
+                        showNotification(errorNotification, error.message);
+                    })
+                    .finally(() => {
+                        // Восстанавливаем кнопку
+                        this.innerHTML = 'Подтвердить <i class="fas fa-arrow-right"></i>';
+                        this.disabled = false;
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>LOGICODE - Добро пожаловать!</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/css.css') }}" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="content__block">
+        <div class="img__fon">
+            <img src="{{ url_for('static', filename='imgs/fon.svg') }}" class="fon__content" alt="fon__content">
+        </div>
+        <div class="content__menu">
+            <div class="logo__panel">
+                <img src="{{ url_for('static', filename='imgs/logo_red_1.svg') }}" class="logo" alt="logo">
+            </div>
+            <div class="list__menu">
+                <div class="item__list">
+                    <img src="{{ url_for('static', filename='icons/code.svg') }}">
+                    <span>Поддержка множества языков</span>
+                </div>
+                <div class="item__list">
+                    <img src="{{ url_for('static', filename='icons/chat-gpt.svg') }}" alt="icon">
+                    <span>Безграничный доступ к GPT</span>
+                </div>
+                <div class="item__list">
+                    <img src="{{ url_for('static', filename='icons/music.svg') }}" alt="icon">
+                    <span>Бесплатный сервис музыки</span>
+                </div>
+                <div class="item__list">
+                    <img src="{{ url_for('static', filename='icons/translate.svg') }}" alt="icon">
+                    <span>Качественный переводчик</span>
+                </div>
+                <div class="item__list">
+                    <img src="{{ url_for('static', filename='icons/photo.svg') }}" alt="icon">
+                    <span>Генерация изображений</span>
+                </div>
+                <div class="item__list">
+                    <img src="{{ url_for('static', filename='icons/interface.svg') }}" alt="icon">
+                    <span>Современный интерфейс</span>
+                </div>
+                <div class="item__list">
+                    <img src="{{ url_for('static', filename='icons/ads.svg') }}" alt="icon">
+                    <span>Никакой сторонней рекламы</span>
+                </div>
+            </div>
+            <div class="button__content">
+                <a onclick="window.location.href='login';return false" href="http:// " >
+                    <button>Открыть новые возможности!</button>
+                </a>
+            </div>
+            <div class="footer__content">
+                <span class="footer__span1">© 2025 LOGICODE, Inc</span>
+                <span class="footer__span2">Проект реализован при поддержке голубя</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg width="20.000000" height="20.000000" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>
+			Created with Pixso.
+	</desc>
+	<defs>
+		<clipPath id="clip7_92">
+			<rect id="cancel_presentation" width="20.000000" height="20.000000" fill="white" fill-opacity="0"/>
+		</clipPath>
+	</defs>
+	<rect id="cancel_presentation" width="20.000000" height="20.000000" fill="#FFFFFF" fill-opacity="0"/>
+	<g clip-path="url(#clip7_92)">
+		<path id="矢量 20" d="M17.5 15.91L2.5 15.91L2.5 4.16L17.5 4.16L17.5 15.91ZM17.5 2.5L2.5 2.5C1.58 2.5 0.83 3.25 0.83 4.16L0.83 15.83C0.83 16.75 1.58 17.5 2.5 17.5L17.5 17.5C18.41 17.5 19.16 16.75 19.16 15.83L19.16 4.16C19.16 3.25 18.41 2.5 17.5 2.5Z" fill="#B8B8B8" fill-opacity="1.000000" fill-rule="evenodd"/>
+		<path id="矢量 21" d="M12.15 6.66L9.99 8.82L7.84 6.66L6.66 7.84L8.82 9.99L6.66 12.15L7.84 13.33L9.99 11.17L12.15 13.33L13.33 12.15L11.17 9.99L13.33 7.84L12.15 6.66Z" fill="#B8B8B8" fill-opacity="1.000000" fill-rule="evenodd"/>
+	</g>
+</svg>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGICODE - Авторизация</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/css_6.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Particles background -->
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <!-- Left side - Login -->
+        <div class="form-container login-container">
+            <div class="form-content">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='imgs/logo_dark.svg') }}" alt="Logo" class="logo-img">
+                </div>
+                <h1 class="animated-title">Вход в аккаунт</h1>
+                {% if error %}
+                <div class="error-message">{{ error }}</div>
+                {% endif %}
+                <form method="post">
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <input type="email" name="email" id="email" placeholder="Email" required class="animated-input">
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <input type="password" name="password" id="password" placeholder="Пароль" required class="animated-input">
+                        <span class="input-line"></span>
+                        <div class="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#" class="glow-link">Забыли пароль?</a>
+                    </div>
+                    <div class="submit-container">
+                        <input type="submit" name="login" value="Войти" class="btn btn-glow">
+                    </div>
+                </form>
+                <div class="mobile-toggle">
+                    <p>Нет аккаунта? <a href="#" class="toggle-btn glow-link" id="show-register">Зарегистрироваться</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side - Register -->
+        <div class="form-container register-container">
+            <div class="form-content">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='imgs/logo_dark.svg') }}" alt="Logo" class="logo-img">
+                </div>
+                <h1 class="animated-title">Создать аккаунт</h1>
+                {% if error %}
+                <div class="error-message">{{ error }}</div>
+                {% endif %}
+                <form method="POST" action="{{ url_for('auth') }}">
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <input type="text" name="nickname" placeholder="Nickname" required class="animated-input">
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <input type="email" name="email" placeholder="Email" required class="animated-input">
+                        <span class="input-line"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <input type="password" name="password" id="reg-password" placeholder="Пароль" required class="animated-input">
+                        <span class="input-line"></span>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <input type="password" name="password_rew" id="password-confirm" placeholder="Повтор пароля" required class="animated-input">
+                        <span class="input-line"></span>
+                        <div class="password-match-indicator">
+                            <i class="fas fa-check match-icon" style="display: none;"></i>
+                            <i class="fas fa-times mismatch-icon" style="display: none;"></i>
+                        </div>
+                    </div>
+                    <div class="submit-container">
+                        <input type="submit" name="register" value="Зарегистрироваться" class="btn btn-glow">
+                    </div>
+                </form>
+                <div class="mobile-toggle">
+                    <p>Уже есть аккаунт? <a href="#" class="toggle-btn glow-link" id="show-login">Войти</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <div class="floating-elements">
+                        <div class="floating-element" style="--delay: 0s;"><i class="fas fa-code"></i></div>
+                        <div class="floating-element" style="--delay: 2s;"><i class="fas fa-music"></i></div>
+                        <div class="floating-element" style="--delay: 4s;"><i class="fas fa-image"></i></div>
+                        <div class="floating-element" style="--delay: 1s;"><i class="fas fa-robot"></i></div>
+                        <div class="floating-element" style="--delay: 3s;"><i class="fas fa-language"></i></div>
+                    </div>
+                    <h1 class="animated-title">С возвращением!</h1>
+                    <button class="btn btn-outline btn-glow" id="login">
+                        <span>Войти</span>
+                        <i class="fas fa-sign-in-alt btn-icon"></i>
+                    </button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <div class="floating-elements">
+                        <div class="floating-element" style="--delay: 1s;"><i class="fas fa-code"></i></div>
+                        <div class="floating-element" style="--delay: 3s;"><i class="fas fa-music"></i></div>
+                        <div class="floating-element" style="--delay: 0s;"><i class="fas fa-image"></i></div>
+                        <div class="floating-element" style="--delay: 4s;"><i class="fas fa-robot"></i></div>
+                        <div class="floating-element" style="--delay: 2s;"><i class="fas fa-language"></i></div>
+                    </div>
+                    <h1 class="animated-title">Привет, друг!</h1>
+                    <button class="btn btn-outline btn-glow" id="register">
+                        <span>Зарегистрироваться</span>
+                        <i class="fas fa-user-plus btn-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Отображение ошибок -->
+    <style>
+    .error-message {
+        background-color: rgba(255, 0, 0, 0.1);
+        color: #ff3333;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        border-left: 3px solid #ff3333;
+    }
+    
+    /* Стили для контейнера кнопки отправки */
+    .submit-container {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+    
+    /* Стили для input[type="submit"] */
+    input[type="submit"].btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    
+    /* Иконка внутри контейнера кнопки */
+    .submit-container .btn-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+    </style>
+
+    <!-- Loading animation -->
+    <div class="loading-overlay">
+        <div class="spinner">
+            <div class="double-bounce1"></div>
+            <div class="double-bounce2"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script2.js') }}"></script>
+</body>
+</html>

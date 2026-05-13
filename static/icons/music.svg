@@ -1,0 +1,14 @@
+<svg width="20.000000" height="20.000000" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>
+			Created with Pixso.
+	</desc>
+	<defs>
+		<clipPath id="clip2_3511">
+			<rect id="library_music" width="20.000000" height="20.000000" fill="white" fill-opacity="0"/>
+		</clipPath>
+	</defs>
+	<rect id="library_music" width="20.000000" height="20.000000" fill="#FFFFFF" fill-opacity="0"/>
+	<g clip-path="url(#clip2_3511)">
+		<path id="矢量 63" d="M16.66 1.66L6.66 1.66C5.74 1.66 4.99 2.41 4.99 3.33L4.99 13.33C4.99 14.25 5.74 15 6.66 15L16.66 15C17.58 15 18.33 14.25 18.33 13.33L18.33 3.33C18.33 2.41 17.58 1.66 16.66 1.66ZM15 5.83L12.5 5.83L12.5 10.41C12.5 11.56 11.56 12.5 10.41 12.5C9.26 12.5 8.33 11.56 8.33 10.41C8.33 9.26 9.26 8.33 10.41 8.33C10.89 8.33 11.31 8.49 11.66 8.75L11.66 4.16L15 4.16L15 5.83ZM3.33 5L1.66 5L1.66 16.66C1.66 17.58 2.41 18.33 3.33 18.33L15 18.33L15 16.66L3.33 16.66L3.33 5Z" fill="#B8B8B8" fill-opacity="1.000000" fill-rule="evenodd"/>
+	</g>
+</svg>

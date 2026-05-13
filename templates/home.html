@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>LOGICODE - Панель управления</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/css_4.css') }}" />
+    <!-- Подключаем выбранную тему -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/themes/' + theme + '.css') }}" id="theme-stylesheet" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Добавляем стили для ограничения длины никнейма -->
+    <style>
+        .header__user-name {
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            color: var(--accent-color);
+            font-size: 18px;
+            transition: color var(--transition-speed);
+            max-width: 120px; /* Ограничиваем ширину */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: inline-block; /* Добавляем это свойство для корректной работы text-overflow */
+        }
+
+        .user-dropdown__name {
+            font-family: "Gotham Pro Bold", Arial, sans-serif;
+            color: var(--accent-color);
+            font-size: 18px;
+            max-width: 180px; /* Ограничиваем ширину */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: inline-block; /* Добавляем это свойство для корректной работы text-overflow */
+        }
+
+        .user-dropdown__info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-width: calc(100% - 75px); /* Учитываем размер аватара и отступы */
+            overflow: hidden;
+        }
+
+        .user-dropdown__email {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile menu toggle -->
+    <div class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__menu">
+            <a href="#" class="header__menu-item header__menu-item--active">Сервис музыки</a>
+            <a href="#" class="header__menu-item">Ваши проекты</a>
+            <a href="templates" class="header__menu-item">Ваши шаблоны</a>
+            <a href="#" class="header__menu-item header__menu-item--active">Сообщество</a>
+        </div>
+        <div class="header__user">
+            <button class="header__user-button" id="userMenuButton">
+                <div class="header__user-avatar">
+                    <img src="{{ url_for('static', filename=avatar_path) }}" alt="User Avatar">
+                </div>
+                <span class="header__user-name" data-full-nickname="{{ full_nickname }}">{{ nickname }}</span>
+                <i class="fas fa-chevron-down header__user-arrow"></i>
+            </button>
+            <!-- User dropdown menu -->
+            <div class="user-dropdown" id="userDropdown">
+                <div class="user-dropdown__header">
+                    <img src="{{ url_for('static', filename=avatar_path) }}" alt="User Avatar" class="user-dropdown__avatar">
+                    <div class="user-dropdown__info">
+                        <span class="user-dropdown__name" data-full-nickname="{{ full_nickname }}">{{ nickname }}</span>
+                        <span class="user-dropdown__email">{{ email }}</span>
+                    </div>
+                </div>
+                <div class="user-dropdown__divider"></div>
+                <ul class="user-dropdown__menu">
+                    <li><a href="{{ url_for('profile') }}"><i class="fas fa-user"></i> Профиль</a></li>
+                    <li><a href="settings"><i class="fas fa-cog"></i> Настройки</a></li>
+                    <li><a href="{{ url_for('theme') }}"><i class="fas fa-palette"></i> Тема</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Помощь</a></li>
+                    <li class="user-dropdown__divider"></li>
+                    <li><a href="{{ url_for('logout') }}" class="user-dropdown__logout"><i class="fas fa-sign-out-alt"></i> Выйти</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar__logo">
+            <a href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='imgs/logo_red.svg') }}" alt="Logo" class="sidebar__logo-img">
+            </a>
+        </div>
+        <div class="sidebar__divider"></div>
+        
+        <nav class="sidebar__nav">
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-music"></i> Сервис музыки</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-image"></i> Генерация изображений</a>
+                <a href="chatgpt" class="sidebar__link"><i class="fas fa-robot"></i> CHAT GPT4o</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-language"></i> Переводчик</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-folder"></i> Перейти в проекты</a>
+                <a href="templates" class="sidebar__link"><i class="fas fa-copy"></i> Перейти в шаблоны</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-headphones"></i> Перейти в PlayList's</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-info-circle"></i> Информация о проекте</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-book"></i> Документация</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-sync-alt"></i> Обновления</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-coins"></i> Поддержать монетой</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-users"></i> Сообщество</a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+        <section class="card-section">
+            <h2 class="section-title">Инструменты</h2>
+            <div class="card-grid">
+                <a href="#" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Сервис музыки</h3>
+                        <p class="card__description">Бесконечное количество мелодий, песен, треков, и других произведений</p>
+                    </div>
+                </a>
+                <a href="chatgpt" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">CHAT GPT4o</h3>
+                        <p class="card__description">Неограниченные запросы, для помощи к искусственному интеллекту</p>
+                    </div>
+                </a>
+                <a href="#" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Переводчик</h3>
+                        <p class="card__description">Перевод с любого на любой язык мира. Перевести с китайского? Без проблем!</p>
+                    </div>
+                </a>
+                <a href="#" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Генерация</h3>
+                        <p class="card__description">Сгенерировать изображения по запросу в любом количестве с нейросетью</p>
+                    </div>
+                </a>
+                <a href="#" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Справочник</h3>
+                        <p class="card__description">Справочник информации по языкам програмирования</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        
+        <div class="section-divider"></div>
+        
+        <section class="card-section">
+            <h2 class="section-title">Ваши ресурсы</h2>
+            <div class="card-grid">
+                <a href="#" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Ваши проекты</h3>
+                        <p class="card__description">Проекты, состоящие из строчек кода, файлов, библиотек, и.т.д. Различные яп</p>
+                    </div>
+                </a>
+                <a href="templates" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Ваши шаблоны</h3>
+                        <p class="card__description">Шаблон - 1 файл, любого языка, или же обычный текст. Может содержать многое</p>
+                    </div>
+                </a>
+                <a href="#" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Ваши PlayList's</h3>
+                        <p class="card__description">Создавайте плейлиста, из огромного списка треков, песен и мелодий</p>
+                    </div>
+                </a>
+                <a href="#" class="card">
+                    <div class="card__icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="card__content">
+                        <h3 class="card__title">Ваши генерации</h3>
+                        <p class="card__description">Все картинки, сгенерированные при помощи нейросети</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme-logo.js') }}"></script>
+</body>
+</html>

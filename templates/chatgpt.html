@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <script src="{{ url_for('static', filename='js/theme-logo.js') }}"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>LOGICODE - Chat GPT</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/css_4.css') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/chat.css') }}" />
+    <!-- Подключаем выбранную тему -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/themes/' + theme + '.css') }}" id="theme-stylesheet" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-sql.min.js"></script>
+    <!-- Подключаем стандартные стили Prism -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism.min.css" />
+    <!-- Подключаем наши переопределения стилей Prism -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/prism-override.css') }}" />
+    <script src="{{ url_for('static', filename='js/theme-handler.js') }}"></script>
+</head>
+<body>
+
+    <!-- Mobile menu toggle -->
+    <div class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__menu">
+            <a href="#" class="header__menu-item">Сервис музыки</a>
+            <a href="#" class="header__menu-item">Ваши проекты</a>
+            <a href="#" class="header__menu-item">Ваши шаблоны</a>
+            <a href="#" class="header__menu-item header__menu-item--active">Сообщество</a>
+        </div>
+        <div class="header__user">
+            <button class="header__user-button" id="userMenuButton">
+                <div class="header__user-avatar">
+                    <img src="{{ url_for('static', filename=avatar_path) }}" alt="User Avatar">
+                </div>
+                <span class="header__user-name" data-full-nickname="{{ full_nickname }}">{{ nickname }}</span>
+                <i class="fas fa-chevron-down header__user-arrow"></i>
+            </button>
+            <!-- User dropdown menu -->
+            <div class="user-dropdown" id="userDropdown">
+                <div class="user-dropdown__header">
+                    <img src="{{ url_for('static', filename=avatar_path) }}" alt="User Avatar" class="user-dropdown__avatar">
+                    <div class="user-dropdown__info">
+                        <span class="user-dropdown__name" data-full-nickname="{{ full_nickname }}">{{ nickname }}</span>
+                        <span class="user-dropdown__email">{{ email }}</span>
+                    </div>
+                </div>
+                <div class="user-dropdown__divider"></div>
+                <ul class="user-dropdown__menu">
+                    <li><a href="{{ url_for('profile') }}"><i class="fas fa-user"></i> Профиль</a></li>
+                    <li><a href="settings"><i class="fas fa-cog"></i> Настройки</a></li>
+                    <li><a href="{{ url_for('theme') }}"><i class="fas fa-palette"></i> Тема</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Помощь</a></li>
+                    <li class="user-dropdown__divider"></li>
+                    <li><a href="{{ url_for('logout') }}" class="user-dropdown__logout"><i class="fas fa-sign-out-alt"></i> Выйти</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar__logo">
+            <a href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='imgs/logo_red.svg') }}" alt="Logo" class="sidebar__logo-img">
+            </a>
+        </div>
+        <div class="sidebar__divider"></div>
+        
+        <nav class="sidebar__nav">
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-music"></i> Сервис музыки</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-image"></i> Генерация изображений</a>
+                <a href="chatgpt" class="sidebar__link"><i class="fas fa-robot"></i> CHAT GPT4o</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-language"></i> Переводчик</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-folder"></i> Перейти в проекты</a>
+                <a href="templates" class="sidebar__link"><i class="fas fa-copy"></i> Перейти в шаблоны</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-headphones"></i> Перейти в PlayList's</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-info-circle"></i> Информация о проекте</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-book"></i> Документация</a>
+                <a href="#" class="sidebar__link"><i class="fas fa-sync-alt"></i> Обновления</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-coins"></i> Поддержать монетой</a>
+            </div>
+            <div class="sidebar__divider"></div>
+            
+            <div class="sidebar__section">
+                <a href="#" class="sidebar__link"><i class="fas fa-users"></i> Сообщество</a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+    <!-- Убираем chat-header и перемещаем его элементы напрямую в main -->
+    <div class="chat-title-container">
+        <h2 class="chat-title" id="chatTitle">Новый чат</h2>
+        <button class="edit-title-btn" id="editTitleBtn" title="Изменить название чата">
+            <i class="fas fa-edit"></i>
+        </button>
+    </div>
+    <button class="toggle-chats-btn" id="toggleChatsBtn">
+        <i class="fas fa-comments"></i>
+        <span>Все чаты</span>
+    </button>
+
+    <!-- Chat messages -->
+    <div class="chat-messages" id="chatMessages">
+        <!-- Empty state -->
+        <div class="empty-chat" id="emptyChat">
+            <i class="fas fa-robot empty-chat-icon"></i>
+            <h3 class="empty-chat-title">Начните новый разговор</h3>
+            <p class="empty-chat-text">Задайте вопрос или опишите, что вы хотите узнать, и GPT-4o поможет вам найти ответ.</p>
+            <button class="empty-chat-btn" id="startChatBtn">
+                <i class="fas fa-plus"></i>
+                <span>Начать чат</span>
+            </button>
+        </div>
+
+        <!-- Messages will be added here dynamically -->
+    </div>
+
+    <!-- Убираем chat-input-container и перемещаем его элементы напрямую в main -->
+    <!-- Контейнер для отображения загруженных файлов -->
+    <div class="uploaded-files-container" id="uploadedFilesContainer" style="display: none;">
+        <div class="uploaded-files-scroll">
+            <div class="uploaded-files" id="uploadedFiles">
+                <!-- Здесь будут отображаться загруженные файлы -->
+            </div>
+        </div>
+    </div>
+    <div class="input-container">
+        <div class="chat-input-wrapper">
+            <textarea class="chat-input" id="chatInput" placeholder="Напишите сообщение..." rows="1"></textarea>
+        </div>
+        <div class="chat-actions">
+            <button class="chat-action-btn" id="uploadBtn" title="Загрузить файл">
+                <i class="fas fa-paperclip"></i>
+            </button>
+            <input type="file" id="fileInput" class="file-input" accept=".py,.cpp,.js,.json,.txt" multiple>
+            <button class="chat-action-btn send-btn" id="sendBtn" title="Отправить сообщение">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chats sidebar -->
+    <div class="chats-sidebar" id="chatsSidebar">
+        <div class="chats-sidebar-header">
+            <h3 class="chats-sidebar-title">Ваши чаты</h3>
+            <button class="close-sidebar-btn" id="closeSidebarBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fas fa-plus"></i>
+            <span>Новый чат</span>
+        </button>
+        <div class="chats-list" id="chatsList">
+            <!-- Chat items will be added here dynamically -->
+        </div>
+    </div>
+
+    <!-- Sidebar overlay (for mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Title edit modal -->
+    <div class="modal-overlay" id="titleModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Изменить название чата</h3>
+                <button class="close-modal-btn" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="modal-input" id="chatTitleInput" placeholder="Введите название чата">
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" id="cancelModalBtn">Отмена</button>
+                <button class="modal-btn save" id="saveTitleBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <script>
+      // Глобальная функция для копирования кода
+      function copyCode(button) {
+        const codeBlock = button.closest('.code-block');
+        const codeElement = codeBlock.querySelector('code');
+        const textToCopy = codeElement.textContent;
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          // Изменяем иконку на галочку на короткое время
+          const icon = button.querySelector('i');
+          icon.className = 'fas fa-check';
+          setTimeout(() => {
+            icon.className = 'fas fa-copy';
+          }, 2000);
+        }).catch(err => {
+          console.error('Не удалось скопировать текст: ', err);
+        });
+      }
+    </script>
+</body>
+</html>

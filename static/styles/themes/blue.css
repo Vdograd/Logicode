@@ -1,0 +1,86 @@
+/* Обновленный файл static/styles/themes/blue.css */
+:root {
+  --bg-dark: #0a192f;
+  --bg-sidebar: #112240;
+  --bg-header: #112240;
+  --bg-card: #1a2e4c;
+  --bg-card-hover: #233d64;
+  --text-primary: #ffffff;
+  --text-secondary: #b8b8b8;
+  --text-muted: #a8a8a8;
+  --accent-color: #64ffda;
+  --accent-color-rgb: 100, 255, 218;
+  --divider-color: #172a45;
+  --transition-speed: 0.3s;
+  --border-radius: 8px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --box-shadow: rgba(100, 255, 218, 0.5);
+  
+  /* Добавляем новую переменную для текста на кнопках */
+  --button-text-color: #0a192f; /* Темно-синий цвет для текста на кнопках */
+}
+
+/* Специальные стили для кнопки "Редактировать профиль" в синей теме */
+.edit-profile-btn {
+  /* Изначально: прозрачный фон с ярким голубым текстом */
+  background-color: transparent;
+  color: var(--accent-color) !important;
+  border: 2px solid var(--accent-color);
+  font-weight: bold;
+  transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+}
+
+.edit-profile-btn:hover {
+  /* При наведении: яркий голубой фон с темно-синим текстом */
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(100, 255, 218, 0.3);
+}
+
+/* Остальные стили для кнопок в синей теме */
+.btn-primary, 
+.theme-preview-btn, 
+.mobile-menu-toggle,
+.btn-save,
+.avatar-upload-btn:hover {
+  color: var(--button-text-color) !important;
+  font-weight: bold;
+}
+
+/* Улучшаем стили для hover-эффектов */
+.btn-primary:hover, 
+.theme-preview-btn:hover,
+.btn-save:hover {
+  background-color: var(--accent-color);
+  filter: brightness(0.9);
+}
+
+/* Улучшаем контрастность для выпадающего меню */
+.user-dropdown__menu li a:hover {
+  background-color: rgba(100, 255, 218, 0.2);
+  color: var(--accent-color);
+}
+
+/* Улучшаем видимость активного элемента */
+.user-dropdown__menu li a.active {
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+/* Специфичные стили для модального окна в синей теме */
+.modal .btn-save {
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+}
+
+.modal .btn-save:hover {
+  background-color: var(--accent-color);
+  filter: brightness(0.9);
+}
+
+/* Улучшаем стили для кнопки загрузки аватара */
+.avatar-upload-btn:hover {
+  background-color: var(--accent-color);
+  color: var(--button-text-color) !important;
+}

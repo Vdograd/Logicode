@@ -1,0 +1,17 @@
+:root {
+  --bg-dark: #1a0000;
+  --bg-sidebar: #210000;
+  --bg-header: #210000;
+  --bg-card: #2a0000;
+  --bg-card-hover: #520000;
+  --text-primary: #ffffff;
+  --text-secondary: #b8b8b8;
+  --text-muted: #a8a8a8;
+  --accent-color: #dd0000;
+  --accent-color-rgb: 221, 0, 0;
+  --divider-color: #370000;
+  --transition-speed: 0.3s;
+  --border-radius: 8px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --box-shadow: rgba(221, 0, 0, 0.5);
+}

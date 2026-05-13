@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение аккаунта | Logicode</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/verification.css') }}">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <!-- Плавающие элементы -->
+    <div class="floating-elements">
+        <div class="floating-element" style="--delay: 0s;"><i class="fas fa-code"></i></div>
+        <div class="floating-element" style="--delay: 2s;"><i class="fas fa-shield-alt"></i></div>
+        <div class="floating-element" style="--delay: 4s;"><i class="fas fa-lock"></i></div>
+        <div class="floating-element" style="--delay: 6s;"><i class="fas fa-key"></i></div>
+        <div class="floating-element" style="--delay: 8s;"><i class="fas fa-user-shield"></i></div>
+    </div>
+    
+    <div class="container">
+        <div class="form-content">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='imgs/logo_dark.svg') }}" alt="Logicode" class="logo-img">
+            </div>
+            
+            <h1 class="animated-title">Подтверждение аккаунта</h1>
+            <p class="verification-info">Мы отправили код подтверждения на вашу электронную почту <strong>{{ session.get('email') }}</strong></p>
+            
+            <form id="verification-form" method="POST" action="{{ url_for('verification') }}">
+                <div class="verification-code-container">
+                    <input type="text" name="code1" maxlength="1" class="verification-code-input" autocomplete="off" autofocus>
+                    <input type="text" name="code2" maxlength="1" class="verification-code-input" autocomplete="off">
+                    <input type="text" name="code3" maxlength="1" class="verification-code-input" autocomplete="off">
+                    <input type="text" name="code4" maxlength="1" class="verification-code-input" autocomplete="off">
+                    <input type="text" name="code5" maxlength="1" class="verification-code-input" autocomplete="off">
+                    <input type="text" name="code6" maxlength="1" class="verification-code-input" autocomplete="off">
+                </div>
+                
+                <input type="hidden" id="user-email" value="{{ session.get('email') }}">
+                
+                <button type="submit" id="submit-btn" class="btn btn-glow" disabled>
+                    <span>Подтвердить</span>
+                    <i class="fas fa-arrow-right btn-icon"></i>
+                </button>
+                
+                {% if error %}
+                <div class="error-message">{{ error }}</div>
+                {% endif %}
+                
+                <div class="resend-code">
+                    <span>Отправить код повторно через <span id="timer" class="timer">01:30</span></span>
+                    <div id="resend-link" style="display: none;">
+                        <a href="#" id="resend-code" class="glow-link">Отправить код повторно</a>
+                    </div>
+                </div>
+                
+                <div class="back-button-container">
+                    <a href="{{ url_for('auth') }}" class="back-button">
+                        <i class="fas fa-arrow-left"></i> Вернуться на страницу авторизации
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <span>Код подтверждения отправлен повторно!</span>
+        </div>
+    </div>
+    
+    <!-- Анимация загрузки -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner">
+            <div class="double-bounce1"></div>
+            <div class="double-bounce2"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/verification.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/particles-config.js') }}"></script>
+</body>
+</html>

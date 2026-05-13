@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>LOGICODE - Редактор шаблона</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/css_4.css') }}" />
+    <!-- Подключаем выбранную тему -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/themes/' + theme + '.css') }}" id="theme-stylesheet" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/editor.css') }}" />
+    <!-- CodeMirror для редактора кода -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/dracula.min.css') }}">
+</head>
+<body>
+    <div class="editor-container">
+        <!-- Верхняя панель -->
+        <div class="editor-header">
+            <div class="editor-header-left">
+                <button id="backButton" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Назад
+                </button>
+                <h1 class="editor-title">{{ template.name }}</h1>
+                <span class="editor-language">{{ template.language }}</span>
+            </div>
+            <div class="editor-header-right">
+                {% if template.language not in ['txt', 'json'] %}
+                <button id="runCodeButton" class="run-code-button">
+                    <i class="fas fa-play"></i> Запустить код
+                </button>
+                {% endif %}
+                <button id="saveButton" class="save-button">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="editor-main">
+            <!-- Редактор кода -->
+            <div class="code-editor">
+                <textarea id="codeEditor">{{ template.content }}</textarea>
+            </div>
+
+            <!-- Боковая панель -->
+            <div class="editor-sidebar">
+                <div class="sidebar-tools">
+                    <button class="sidebar-tool" title="Сервис музыки">
+                        <i class="fas fa-music"></i>
+                    </button>
+                    <button class="sidebar-tool" title="Chat GPT">
+                        <i class="fas fa-robot"></i>
+                    </button>
+                    <button class="sidebar-tool" title="Генерация изображений">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="sidebar-tool" title="Переводчик">
+                        <i class="fas fa-language"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Консоли вывода (внизу) -->
+        {% if template.language not in ['txt', 'json'] %}
+        <div class="console-container">
+            <!-- Вкладки для мобильных устройств -->
+            <div class="console-tabs">
+                <div class="console-tab active" data-target="codeConsole">Вывод кода</div>
+                <div class="console-tab" data-target="shellConsole">Shell</div>
+            </div>
+            
+            <!-- Консоль для вывода кода -->
+            <div id="codeConsole" class="output-console active">
+                <div class="console-header">
+                    <span><i class="fas fa-terminal"></i> Вывод кода</span>
+                    <div class="console-controls">
+                        <button id="clearCodeConsole" class="console-control-button" title="Очистить консоль">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button id="maximizeCodeConsole" class="console-control-button" title="Развернуть">
+                            <i class="fas fa-expand-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="codeOutput" class="console-output"></div>
+            </div>
+            
+            <!-- Консоль для shell-команд -->
+            <div id="shellConsole" class="output-console">
+                <div class="console-header">
+                    <span><i class="fas fa-code"></i> Shell</span>
+                    <div class="console-controls">
+                        <button id="clearShellConsole" class="console-control-button" title="Очистить консоль">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button id="maximizeShellConsole" class="console-control-button" title="Развернуть">
+                            <i class="fas fa-expand-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="shellOutput" class="console-output"></div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Основная библиотека CodeMirror -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    
+    <!-- Режимы для разных языков -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/php/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/ruby/ruby.min.js"></script>
+    
+    <!-- Аддоны для редактора -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closetag.min.js"></script>
+    
+    <!-- Наш скрипт редактора -->
+    <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>
